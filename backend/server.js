@@ -5,26 +5,69 @@ const express = require("express");
 const cors = require("cors");
 const app = express();
 
-// Exercicio 1: troque o CORS aberto por uma versao que le a origem
-// permitida de uma variavel de ambiente (com um valor padrao para nao
-// quebrar o desenvolvimento local).
+
 const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5500";
 app.use(cors({ origin: "____" }));
-// ^ troque "____" pela variavel FRONTEND_URL definida acima
+
 
 app.use(express.json());
 
 
 const cardapio = [
-  { categoria: "pao", nome: "Frances", preco: 1.5 },
-  { categoria: "pao", nome: "Integral", preco: 2.0 },
-  { categoria: "pao", nome: "Ciabatta", preco: 2.5 },
-  { categoria: "recheio", nome: "Frango", preco: 5.0 },
-  { categoria: "recheio", nome: "Carne", preco: 6.5 },
-  { categoria: "recheio", nome: "Vegetariano", preco: 4.0 },
-  { categoria: "molho", nome: "Maionese", preco: 0.5 },
-  { categoria: "molho", nome: "Mostarda", preco: 0.5 },
-  { categoria: "molho", nome: "Especial", preco: 1.5 },
+  {
+    categoria: "pao",
+    nome: "Frances",
+    preco: 1.5,
+    imagem: "img/pao-frances.png"
+  },
+  {
+    categoria: "pao",
+    nome: "Integral",
+    preco: 2.0,
+    imagem: "img/pao-integral.png"
+  },
+  {
+    categoria: "pao",
+    nome: "Ciabatta",
+    preco: 2.5,
+    imagem: "img/pao-ciabatta.png"
+  },
+  {
+    categoria: "recheio",
+    nome: "Frango",
+    preco: 5.0,
+    imagem: "img/frango.png"
+  },
+  {
+    categoria: "recheio",
+    nome: "Carne",
+    preco: 6.5,
+    imagem: "img/carne.png"
+  },
+  {
+    categoria: "recheio",
+    nome: "Vegetariano",
+    preco: 4.0,
+    imagem: "img/vegetariano.png"
+  },
+  {
+    categoria: "molho",
+    nome: "Maionese",
+    preco: 0.5,
+    imagem: "img/maionese.png"
+  },
+  {
+    categoria: "molho",
+    nome: "Mostarda",
+    preco: 0.5,
+    imagem: "img/mostarda.png"
+  },
+  {
+    categoria: "molho",
+    nome: "Especial",
+    preco: 1.5,
+    imagem: "img/especial.png"
+  }
 ];
 
 app.get("/", (req, res) => {
